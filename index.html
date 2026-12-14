@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisdom Football 2027 - La Sagesse du Jeu ⚽</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0a4d2e;
+            --primary-light: #1a7a4a;
+            --accent: #ffd700;
+            --dark: #0a1f14;
+            --light: #f0f8f4;
+            --white: #ffffff;
+            --gradient-field: linear-gradient(135deg, #0a4d2e 0%, #1a7a4a 50%, #0a4d2e 100%);
+            --gradient-gold: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            --shadow-soft: 0 5px 20px rgba(0,0,0,0.1);
+            --shadow-hard: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        body {
+            background: var(--light);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: rgba(10, 31, 20, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .admin-btn {
+            background: var(--gradient-gold);
+            color: var(--dark);
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .admin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .admin-badge {
+            background: #ff4444;
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            min-height: 90vh;
+            background: var(--gradient-field);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+            color: white;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(90deg, 
+                    rgba(255,255,255,0.03) 0px, 
+                    rgba(255,255,255,0.03) 2px, 
+                    transparent 2px, 
+                    transparent 80px),
+                radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.3) 100%);
+            pointer-events: none;
+        }
+
+        .floating-ball {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.15;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .floating-ball:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .floating-ball:nth-child(2) { top: 20%; right: 15%; animation-delay: 3s; font-size: 2rem; }
+        .floating-ball:nth-child(3) { bottom: 15%; left: 20%; animation-delay: 6s; font-size: 4rem; }
+        .floating-ball:nth-child(4) { bottom: 25%; right: 10%; animation-delay: 9s; font-size: 2.5rem; }
+        .floating-ball:nth-child(5) { top: 50%; left: 5%; animation-delay: 12s; font-size: 2rem; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+            max-width: 900px;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.2);
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+            display: block;
+            font-size: 5rem;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            text-decoration: none;
+        }
+
+        .hero-btn-primary {
+            background: var(--gradient-gold);
+            color: var(--dark);
+        }
+
+        .hero-btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--accent);
+            display: block;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .hero-stat-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.9;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            display: none;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-field);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2.5rem;
+            color: var(--accent);
+            box-shadow: var(--shadow-hard);
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            color: var(--primary);
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* ===== CARDS GRID ===== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* ===== PLAYER CARD ===== */
+        .player-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .player-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hard);
+        }
+
+        .player-card-header {
+            background: var(--gradient-field);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .player-number {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 3rem;
+            font-weight: 900;
+            opacity: 0.3;
+            color: var(--accent);
+        }
+
+        .player-avatar {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--dark);
+            border: 4px solid var(--accent);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .player-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+        }
+
+        .player-position {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.3);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .player-card-body {
+            padding: 1.5rem;
+        }
+
+        .player-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px dashed #eee;
+        }
+
+        .player-info-item {
+            text-align: center;
+        }
+
+        .player-info-label {
+            font-size: 0.75rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .player-info-value {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-top: 0.2rem;
+        }
+
+        .player-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .player-stat {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f0ea 100%);
+            padding: 1rem 0.5rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .player-stat:hover {
+            background: var(--gradient-field);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .player-stat-icon {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+            color: var(--primary);
+        }
+
+        .player-stat:hover .player-stat-icon {
+            color: var(--accent);
+        }
+
+        .player-stat-value {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            display: block;
+        }
+
+        .player-stat:hover .player-stat-value {
+            color: var(--accent);
+        }
+
+        .player-stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .player-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .player-actions button {
+            flex: 1;
+            padding: 0.6rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+        }
+
+        .btn-edit {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: var(--primary);
+        }
+
+        .btn-delete {
+            background: #ff4444;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #cc0000;
+        }
+
+        /* ===== MATCH CARD ===== */
+        .match-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.4s;
+            border-left: 6px solid var(--primary);
+        }
+
+        .match-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hard);
+        }
+
+        .match-card.past {
+            border-left-color: #888;
+        }
+
+        .match-card.upcoming {
+            border-left-color: var(--accent);
+        }
+
+        .match-header {
+            background: var(--gradient-field);
+            color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .match-type {
+            background: rgba(255, 215, 0, 0.3);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .match-date {
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .match-body {
+            padding: 1.5rem;
+        }
+
+        .match-teams {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .match-team {
+            text-align: center;
+            flex: 1;
+        }
+
+        .match-team-logo {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-field);
+            border-radius: 50%;
+            margin: 0 auto 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+
+        .match-team-name {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .match-vs {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #ccc;
+            padding: 0 1rem;
+        }
+
+        .match-result {
+            text-align: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f0ea 100%);
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+
+        .match-result-score {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .match-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .match-actions {
+            margin-top: 1rem;
+        }
+
+        /* ===== STATS DASHBOARD ===== */
+        .stats-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-gold);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hard);
+        }
+
+        .stat-card-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-field);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .stat-card-value {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-card-label {
+            color: #666;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Top scorers */
+        .top-scorers {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 2rem;
+        }
+
+        .top-scorers h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .scorer-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f0ea 100%);
+        }
+
+        .scorer-item:hover {
+            transform: translateX(10px);
+            background: var(--gradient-field);
+            color: white;
+        }
+
+        .scorer-item:hover .scorer-name,
+        .scorer-item:hover .scorer-goals {
+            color: white;
+        }
+
+        .scorer-rank {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: var(--dark);
+            flex-shrink: 0;
+        }
+
+        .scorer-rank.gold { background: linear-gradient(135deg, #ffd700, #ffed4e); }
+        .scorer-rank.silver { background: linear-gradient(135deg, #c0c0c0, #e0e0e0); }
+        .scorer-rank.bronze { background: linear-gradient(135deg, #cd7f32, #e8a87c); }
+
+        .scorer-info {
+            flex: 1;
+        }
+
+        .scorer-name {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .scorer-position {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .scorer-goals {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .progress-container {
+            margin-top: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-gold);
+            border-radius: 10px;
+            transition: width 1s ease-out;
+        }
+
+        /* ===== FORMS ===== */
+        .admin-panel {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 2rem;
+            border: 2px dashed var(--primary-light);
+        }
+
+        .admin-panel.active {
+            display: block;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .admin-panel h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #f9f9f9;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(26, 122, 74, 0.1);
+        }
+
+        .btn {
+            background: var(--gradient-field);
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hard);
+        }
+
+        .btn-gold {
+            background: var(--gradient-gold);
+            color: var(--dark);
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-hard);
+            position: relative;
+            animation: slideUp 0.4s;
+        }
+
+        .modal-content h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #ff4444;
+            transform: rotate(90deg);
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #999;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .empty-state-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .empty-state h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            opacity: 0.7;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero h1 span { font-size: 3rem; }
+            .section-title { font-size: 2rem; }
+            .nav-links { display: none; }
+            .hero-stats { gap: 1.5rem; }
+            .hero-stat-number { font-size: 2rem; }
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">🦉</div>
+                <div>
+                    <div>WISDOM FOOTBALL</div>
+                    <div style="font-size: 0.7rem; color: var(--accent); letter-spacing: 2px;">EST. 2027 • LA SAGESSE DU JEU</div>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="showSection('accueil')" class="active" id="nav-accueil"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a onclick="showSection('joueurs')" id="nav-joueurs"><i class="fas fa-users"></i> Effectif</a></li>
+                <li><a onclick="showSection('rencontres')" id="nav-rencontres"><i class="fas fa-calendar-alt"></i> Matchs</a></li>
+                <li><a onclick="showSection('stats')" id="nav-stats"><i class="fas fa-chart-line"></i> Statistiques</a></li>
+            </ul>
+            <button class="admin-btn" onclick="openLoginModal()">
+                <i class="fas fa-user-shield"></i>
+                <span id="authBtnText">Admin</span>
+                <span id="adminBadge" class="admin-badge" style="display:none;">ACTIF</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero" id="heroSection">
+        <div class="floating-ball">⚽</div>
+        <div class="floating-ball">⚽</div>
+        <div class="floating-ball">⚽</div>
+        <div class="floating-ball">⚽</div>
+        <div class="floating-ball">⚽</div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-trophy"></i> SAISON 2026/2027
+            </div>
+            <h1>
+                BIENVENUE CHEZ
+                <span>WISDOM FOOTBALL 2027</span>
+            </h1>
+            <p>
+                <i class="fas fa-futbol"></i> 
+                Là où la sagesse rencontre la passion. Suivez nos joueurs, 
+                nos performances et l'histoire de nos matchs.
+            </p>
+            <div class="hero-buttons">
+                <button class="hero-btn hero-btn-primary" onclick="showSection('joueurs')">
+                    <i class="fas fa-users"></i> Découvrir l'effectif
+                </button>
+                <button class="hero-btn hero-btn-secondary" onclick="showSection('rencontres')">
+                    <i class="fas fa-calendar"></i> Voir les matchs
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number" id="heroPlayers">0</span>
+                    <span class="hero-stat-label"><i class="fas fa-user"></i> Joueurs</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number" id="heroMatches">0</span>
+                    <span class="hero-stat-label"><i class="fas fa-futbol"></i> Matchs</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number" id="heroGoals">0</span>
+                    <span class="hero-stat-label"><i class="fas fa-bullseye"></i> Buts</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number" id="heroAssists">0</span>
+                    <span class="hero-stat-label"><i class="fas fa-hands-helping"></i> Passes D.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- ACCUEIL -->
+        <div id="accueil" class="section active">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-home"></i></div>
+                <h2 class="section-title">Tableau de Bord</h2>
+                <p class="section-subtitle">Un aperçu complet de Wisdom Football 2027</p>
+            </div>
+
+            <div class="stats-dashboard">
+                <div class="stat-card">
+                    <div class="stat-card-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-card-value" id="dashPlayers">0</div>
+                    <div class="stat-card-label">Joueurs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon"><i class="fas fa-futbol"></i></div>
+                    <div class="stat-card-value" id="dashMatches">0</div>
+                    <div class="stat-card-label">Matchs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="stat-card-value" id="dashGoals">0</div>
+                    <div class="stat-card-label">Buts marqués</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon"><i class="fas fa-hands-helping"></i></div>
+                    <div class="stat-card-value" id="dashAssists">0</div>
+                    <div class="stat-card-label">Passes décisives</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="stat-card-value" id="dashWins">0</div>
+                    <div class="stat-card-label">Victoires</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon"><i class="fas fa-percentage"></i></div>
+                    <div class="stat-card-value" id="dashWinRate">0%</div>
+                    <div class="stat-card-label">Taux de réussite</div>
+                </div>
+            </div>
+
+            <div class="top-scorers">
+                <h3><i class="fas fa-crown" style="color: var(--accent);"></i> Top Buteurs</h3>
+                <div id="topScorersList"></div>
+            </div>
+
+            <div class="top-scorers">
+                <h3><i class="fas fa-star" style="color: var(--accent);"></i> Meilleurs Passeur</h3>
+                <div id="topAssistsList"></div>
+            </div>
+        </div>
+
+        <!-- JOUEURS -->
+        <div id="joueurs" class="section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-users"></i></div>
+                <h2 class="section-title">Notre Effectif</h2>
+                <p class="section-subtitle">Découvrez les guerriers de Wisdom Football 2027</p>
+            </div>
+
+            <div class="admin-panel" id="addPlayerForm">
+                <h3><i class="fas fa-user-plus"></i> Ajouter un nouveau joueur</h3>
+                <form onsubmit="addPlayer(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Nom complet</label>
+                            <input type="text" id="playerName" required placeholder="Ex: Kylian Mbappé">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-hashtag"></i> Numéro</label>
+                            <input type="number" id="playerNumber" required placeholder="Ex: 10">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-running"></i> Position</label>
+                            <select id="playerPosition" required>
+                                <option value="">Sélectionner...</option>
+                                <option value="Gardien">🧤 Gardien</option>
+                                <option value="Défenseur">🛡️ Défenseur</option>
+                                <option value="Milieu">🎯 Milieu</option>
+                                <option value="Attaquant">⚡ Attaquant</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-birthday-cake"></i> Âge</label>
+                            <input type="number" id="playerAge" required placeholder="Ex: 25">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-gold">
+                        <i class="fas fa-plus-circle"></i> Ajouter le joueur
+                    </button>
+                </form>
+            </div>
+
+            <div id="playersList" class="card-grid"></div>
+        </div>
+
+        <!-- RENCONTRES -->
+        <div id="rencontres" class="section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-calendar-alt"></i></div>
+                <h2 class="section-title">Nos Rencontres</h2>
+                <p class="section-subtitle">Le calendrier complet de la saison</p>
+            </div>
+
+            <div class="admin-panel" id="addMatchForm">
+                <h3><i class="fas fa-calendar-plus"></i> Planifier une rencontre</h3>
+                <form onsubmit="addMatch(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label><i class="fas fa-shield-alt"></i> Adversaire</label>
+                            <input type="text" id="matchOpponent" required placeholder="Ex: FC Rivale">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar"></i> Date</label>
+                            <input type="date" id="matchDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-map-marker-alt"></i> Lieu</label>
+                            <input type="text" id="matchLocation" required placeholder="Ex: Stade Municipal">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-trophy"></i> Type</label>
+                            <select id="matchType" required>
+                                <option value="">Sélectionner...</option>
+                                <option value="Championnat">🏆 Championnat</option>
+                                <option value="Coupe">🥇 Coupe</option>
+                                <option value="Amical">🤝 Amical</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-flag-checkered"></i> Résultat (optionnel - ex: 3-1)</label>
+                        <input type="text" id="matchResult" placeholder="Laisser vide si match à venir">
+                    </div>
+                    <button type="submit" class="btn btn-gold">
+                        <i class="fas fa-plus-circle"></i> Ajouter la rencontre
+                    </button>
+                </form>
+            </div>
+
+            <div id="matchesList" class="card-grid"></div>
+        </div>
+
+        <!-- STATISTIQUES -->
+        <div id="stats" class="section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-chart-line"></i></div>
+                <h2 class="section-title">Statistiques Détaillées</h2>
+                <p class="section-subtitle">Les chiffres qui parlent</p>
+            </div>
+
+            <div class="stats-dashboard" id="statsOverview"></div>
+
+            <div class="top-scorers">
+                <h3><i class="fas fa-crown" style="color: var(--accent);"></i> Classement des Buteurs</h3>
+                <div id="fullScorersList"></div>
+            </div>
+
+            <div class="top-scorers">
+                <h3><i class="fas fa-star" style="color: var(--accent);"></i> Classement des Passeurs</h3>
+                <div id="fullAssistsList"></div>
+            </div>
+
+            <div class="top-scorers">
+                <h3><i class="fas fa-running" style="color: var(--accent);"></i> Joueurs les plus utilisés</h3>
+                <div id="fullMatchesList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+            <h2><i class="fas fa-lock"></i> Espace Administrateur</h2>
+            <p style="color: #666; margin-bottom: 1.5rem;">
+                Accès réservé au propriétaire de Wisdom Football 2027
+            </p>
+            <form onsubmit="login(event)">
+                <div class="form-group">
+                    <label><i class="fas fa-key"></i> Mot de passe</label>
+                    <input type="password" id="adminPassword" required placeholder="Entrez votre mot de passe">
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i> Se connecter
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Player Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeEditModal()">&times;</span>
+            <h2><i class="fas fa-edit"></i> Modifier les statistiques</h2>
+            <form onsubmit="savePlayerStats(event)">
+                <input type="hidden" id="editPlayerId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label><i class="fas fa-bullseye"></i> Buts marqués</label>
+                        <input type="number" id="editGoals" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-hands-helping"></i> Passes décisives</label>
+                        <input type="number" id="editAssists" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar-check"></i> Matchs joués</label>
+                        <input type="number" id="editMatches" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-square" style="color: #ffd700;"></i> Cartons jaunes</label>
+                        <input type="number" id="editYellow" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-square" style="color: #ff4444;"></i> Cartons rouges</label>
+                        <input type="number" id="editRed" min="0" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-gold" style="width: 100%;">
+                    <i class="fas fa-save"></i> Enregistrer
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p><i class="fas fa-futbol"></i> WISDOM FOOTBALL 2027 © 2026 - La sagesse du jeu</p>
+    </footer>
+
+    <script>
+        // Configuration
+        const ADMIN_PASSWORD = "wisdom2027"; // ⚠️ CHANGE CE MOT DE PASSE !
+        const CLUB_NAME = "Wisdom Football 2027";
+        
+        let isAdmin = false;
+        let players = JSON.parse(localStorage.getItem('players_wf2027')) || [];
+        let matches = JSON.parse(localStorage.getItem('matches_wf2027')) || [];
+
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            const navLink = document.getElementById('nav-' + sectionId);
+            if (navLink) navLink.classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            if (sectionId === 'joueurs') renderPlayers();
+            if (sectionId === 'rencontres') renderMatches();
+            if (sectionId === 'stats') renderStats();
+            if (sectionId === 'accueil') renderDashboard();
+            
+            updateHeroStats();
+        }
+
+        // Modal Login
+        function openLoginModal() {
+            if (isAdmin) {
+                if (confirm('Voulez-vous vous déconnecter ?')) {
+                    isAdmin = false;
+                    updateAdminUI();
+                }
+            } else {
+                document.getElementById('loginModal').classList.add('active');
+            }
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function login(e) {
+            e.preventDefault();
+            const password = document.getElementById('adminPassword').value;
+            
+            if (password === ADMIN_PASSWORD) {
+                isAdmin = true;
+                closeLoginModal();
+                updateAdminUI();
+                alert('✅ Connecté en tant qu\'administrateur de ' + CLUB_NAME + ' !');
+            } else {
+                alert('❌ Mot de passe incorrect');
+            }
+        }
+
+        function updateAdminUI() {
+            const panels = document.querySelectorAll('.admin-panel');
+            const authBtnText = document.getElementById('authBtnText');
+            const adminBadge = document.getElementById('adminBadge');
+            
+            if (isAdmin) {
+                panels.forEach(p => p.classList.add('active'));
+                authBtnText.textContent = 'Déconnexion';
+                adminBadge.style.display = 'inline';
+            } else {
+                panels.forEach(p => p.classList.remove('active'));
+                authBtnText.textContent = 'Admin';
+                adminBadge.style.display = 'none';
+            }
+            
+            renderPlayers();
+            renderMatches();
+        }
+
+        // ===== JOUEURS =====
+        function addPlayer(e) {
+            e.preventDefault();
+            
+            const player = {
+                id: Date.now(),
+                name: document.getElementById('playerName').value,
+                number: document.getElementById('playerNumber').value,
+                position: document.getElementById('playerPosition').value,
+                age: document.getElementById('playerAge').value,
+                goals: 0,
+                assists: 0,
+                matchesPlayed: 0,
+                yellowCards: 0,
+                redCards: 0
+            };
+            
+            players.push(player);
+            localStorage.setItem('players_wf2027', JSON.stringify(players));
+            
+            e.target.reset();
+            renderPlayers();
+            updateHeroStats();
+            renderDashboard();
+        }
+
+        function deletePlayer(id) {
+            if (confirm('Supprimer ce joueur ?')) {
+                players = players.filter(p => p.id !== id);
+                localStorage.setItem('players_wf2027', JSON.stringify(players));
+                renderPlayers();
+                updateHeroStats();
+                renderDashboard();
+            }
+        }
+
+        function openEditModal(id) {
+            const player = players.find(p => p.id === id);
+            if (!player) return;
+            
+            document.getElementById('editPlayerId').value = id;
+            document.getElementById('editGoals').value = player.goals || 0;
+            document.getElementById('editAssists').value = player.assists || 0;
+            document.getElementById('editMatches').value = player.matchesPlayed || 0;
+            document.getElementById('editYellow').value = player.yellowCards || 0;
+            document.getElementById('editRed').value = player.redCards || 0;
+            
+            document.getElementById('editModal').classList.add('active');
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').classList.remove('active');
+        }
+
+        function savePlayerStats(e) {
+            e.preventDefault();
+            const id = parseInt(document.getElementById('editPlayerId').value);
+            const player = players.find(p => p.id === id);
+            
+            if (player) {
+                player.goals = parseInt(document.getElementById('editGoals').value) || 0;
+                player.assists = parseInt(document.getElementById('editAssists').value) || 0;
+                player.matchesPlayed = parseInt(document.getElementById('editMatches').value) || 0;
+                player.yellowCards = parseInt(document.getElementById('editYellow').value) || 0;
+                player.redCards = parseInt(document.getElementById('editRed').value) || 0;
+                
+                localStorage.setItem('players_wf2027', JSON.stringify(players));
+                closeEditModal();
+                renderPlayers();
+                renderDashboard();
+                updateHeroStats();
+            }
+        }
+
+        function getPositionIcon(position) {
+            const icons = {
+                'Gardien': '🧤',
+                'Défenseur': '🛡️',
+                'Milieu': '🎯',
+                'Attaquant': '⚡'
+            };
+            return icons[position] || '⚽';
+        }
+
+        function renderPlayers() {
+            const container = document.getElementById('playersList');
+            
+            if (players.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-state-icon"><i class="fas fa-user-slash"></i></div>
+                        <h3>Aucun joueur enregistré</h3>
+                        <p>${isAdmin ? 'Ajoutez votre premier joueur ci-dessus !' : 'Revenez bientôt pour découvrir notre effectif.'}</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = players.map(player => `
+                <div class="player-card">
+                    <div class="player-card-header">
+                        <div class="player-number">#${player.number}</div>
+                        <div class="player-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="player-name">${player.name}</div>
+                        <div class="player-position">${getPositionIcon(player.position)} ${player.position}</div>
+                    </div>
+                    <div class="player-card-body">
+                        <div class="player-info">
+                            <div class="player-info-item">
+                                <div class="player-info-label">Âge</div>
+                                <div class="player-info-value">${player.age} ans</div>
+                            </div>
+                            <div class="player-info-item">
+                                <div class="player-info-label">Numéro</div>
+                                <div class="player-info-value">#${player.number}</div>
+                            </div>
+                            <div class="player-info-item">
+                                <div class="player-info-label">Matchs</div>
+                                <div class="player-info-value">${player.matchesPlayed || 0}</div>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <div class="player-stat">
+                                <div class="player-stat-icon"><i class="fas fa-bullseye"></i></div>
+                                <span class="player-stat-value">${player.goals || 0}</span>
+                                <span class="player-stat-label">Buts</span>
+                            </div>
+                            <div class="player-stat">
+                                <div class="player-stat-icon"><i class="fas fa-hands-helping"></i></div>
+                                <span class="player-stat-value">${player.assists || 0}</span>
+                                <span class="player-stat-label">Passes D.</span>
+                            </div>
+                            <div class="player-stat">
+                                <div class="player-stat-icon"><i class="fas fa-square" style="color: #ffd700;"></i></div>
+                                <span class="player-stat-value">${player.yellowCards || 0}</span>
+                                <span class="player-stat-label">Jaunes</span>
+                            </div>
+                        </div>
+                        ${isAdmin ? `
+                            <div class="player-actions">
+                                <button class="btn-edit" onclick="openEditModal(${player.id})">
+                                    <i class="fas fa-edit"></i> Modifier
+                                </button>
+                                <button class="btn-delete" onclick="deletePlayer(${player.id})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ===== MATCHS =====
+        function addMatch(e) {
+            e.preventDefault();
+            
+            const match = {
+                id: Date.now(),
+                opponent: document.getElementById('matchOpponent').value,
+                date: document.getElementById('matchDate').value,
+                location: document.getElementById('matchLocation').value,
+                type: document.getElementById('matchType').value,
+                result: document.getElementById('matchResult').value || null
+            };
+            
+            matches.push(match);
+            localStorage.setItem('matches_wf2027', JSON.stringify(matches));
+            
+            e.target.reset();
+            renderMatches();
+            updateHeroStats();
+            renderDashboard();
+        }
+
+        function deleteMatch(id) {
+            if (confirm('Supprimer cette rencontre ?')) {
+                matches = matches.filter(m => m.id !== id);
+                localStorage.setItem('matches_wf2027', JSON.stringify(matches));
+                renderMatches();
+                updateHeroStats();
+                renderDashboard();
+            }
+        }
+
+        function getTypeIcon(type) {
+            const icons = {
+                'Championnat': '🏆',
+                'Coupe': '🥇',
+                'Amical': '🤝'
+            };
+            return icons[type] || '⚽';
+        }
+
+        function renderMatches() {
+            const container = document.getElementById('matchesList');
+            
+            if (matches.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-state-icon"><i class="fas fa-calendar-times"></i></div>
+                        <h3>Aucune rencontre programmée</h3>
+                        <p>${isAdmin ? 'Planifiez votre premier match ci-dessus !' : 'Restez à l\'écoute pour les prochaines rencontres.'}</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const sortedMatches = [...matches].sort((a, b) => new Date(a.date) - new Date(b.date));
+            
+            container.innerHTML = sortedMatches.map(match => {
+                const matchDate = new Date(match.date);
+                const isPast = matchDate < new Date() && match.result;
+                const isUpcoming = matchDate >= new Date() || !match.result;
+                
+                return `
+                    <div class="match-card ${isPast ? 'past' : 'upcoming'}">
+                        <div class="match-header">
+                            <div class="match-type">${getTypeIcon(match.type)} ${match.type}</div>
+                            <div class="match-date">
+                                <i class="fas fa-calendar"></i>
+                                ${matchDate.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' })}
+                            </div>
+                        </div>
+                        <div class="match-body">
+                            <div class="match-teams">
+                                <div class="match-team">
+                                    <div class="match-team-logo">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <div class="match-team-name">${CLUB_NAME}</div>
+                                </div>
+                                <div class="match-vs">VS</div>
+                                <div class="match-team">
+                                    <div class="match-team-logo" style="background: linear-gradient(135deg, #ff4444, #cc0000);">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <div class="match-team-name">${match.opponent}</div>
+                                </div>
+                            </div>
+                            ${match.result ? `
+                                <div class="match-result">
+                                    <div style="font-size: 0.8rem; color: #666; margin-bottom: 0.3rem;">SCORE FINAL</div>
+                                    <div class="match-result-score">${match.result}</div>
+                                </div>
+                            ` : `
+                                <div class="match-result" style="background: linear-gradient(135deg, #fff9e6 0%, #fff3c4 100%);">
+                                    <div style="font-size: 1rem; color: var(--primary); font-weight: bold;">
+                                        <i class="fas fa-clock"></i> Match à venir
+                                    </div>
+                                </div>
+                            `}
+                            <div class="match-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                ${match.location}
+                            </div>
+                            ${isAdmin ? `
+                                <div class="match-actions">
+                                    <button class="btn-delete" onclick="deleteMatch(${match.id})" style="width: 100%;">
+                                        <i class="fas fa-trash"></i> Supprimer
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ===== STATISTIQUES =====
+        function renderDashboard() {
+            const totalGoals = players.reduce((sum, p) => sum + (p.goals || 0), 0);
+            const totalAssists = players.reduce((sum, p) => sum + (p.assists || 0), 0);
+            const playedMatches = matches.filter(m => m.result).length;
+            
+            let wins = 0;
+            matches.forEach(m => {
+                if (m.result) {
+                    const [home, away] = m.result.split('-').map(s => parseInt(s.trim()));
+                    if (!isNaN(home) && !isNaN(away) && home > away) wins++;
+                }
+            });
+            
+            const winRate = playedMatches > 0 ? Math.round((wins / playedMatches) * 100) : 0;
+            
+            document.getElementById('dashPlayers').textContent = players.length;
+            document.getElementById('dashMatches').textContent = matches.length;
+            document.getElementById('dashGoals').textContent = totalGoals;
+            document.getElementById('dashAssists').textContent = totalAssists;
+            document.getElementById('dashWins').textContent = wins;
+            document.getElementById('dashWinRate').textContent = winRate + '%';
+            
+            renderTopLists('topScorersList', 'goals', 3);
+            renderTopLists('topAssistsList', 'assists', 3);
+        }
+
+        function renderStats() {
+            const totalGoals = players.reduce((sum, p) => sum + (p.goals || 0), 0);
+            const totalAssists = players.reduce((sum, p) => sum + (p.assists || 0), 0);
+            const totalYellow = players.reduce((sum, p) => sum + (p.yellowCards || 0), 0);
+            const totalRed = players.reduce((sum, p) => sum + (p.redCards || 0), 0);
+            const totalMatchesPlayed = players.reduce((sum, p) => sum + (p.matchesPlayed || 0), 0);
+            const avgGoals = players.length > 0 ? (totalGoals / players.length).toFixed(1) : 0;
+            
+            document.getElementById('statsOverview').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-card-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="stat-card-value">${totalGoals}</div>
+                    <div class="stat-card-label">Buts marqués</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon"><i class="fas fa-hands-helping"></i></div>
+                    <div class="stat-card-value">${totalAssists}</div>
+                    <div class="stat-card-label">Passes décisives</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon"><i class="fas fa-calculator"></i></div>
+                    <div class="stat-card-value">${avgGoals}</div>
+                    <div class="stat-card-label">Buts / joueur</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon"><i class="fas fa-running"></i></div>
+                    <div class="stat-card-value">${totalMatchesPlayed}</div>
+                    <div class="stat-card-label">Apparitions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon"><i class="fas fa-square" style="color: #ffd700;"></i></div>
+                    <div class="stat-card-value">${totalYellow}</div>
+                    <div class="stat-card-label">Cartons jaunes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon"><i class="fas fa-square" style="color: #ff4444;"></i></div>
+                    <div class="stat-card-value">${totalRed}</div>
+                    <div class="stat-card-label">Cartons rouges</div>
+                </div>
+            `;
+            
+            renderTopLists('fullScorersList', 'goals', 10);
+            renderTopLists('fullAssistsList', 'assists', 10);
+            renderTopLists('fullMatchesList', 'matchesPlayed', 10);
+        }
+
+        function renderTopLists(containerId, statKey, limit) {
+            const container = document.getElementById(containerId);
+            const sorted = [...players].sort((a, b) => (b[statKey] || 0) - (a[statKey] || 0)).slice(0, limit);
+            
+            if (sorted.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999; padding: 2rem;">Aucune donnée disponible</p>';
+                return;
+            }
+            
+            const maxValue = sorted[0][statKey] || 1;
+            const statLabels = {
+                'goals': { icon: 'bullseye', label: 'buts' },
+                'assists': { icon: 'hands-helping', label: 'passes' },
+                'matchesPlayed': { icon: 'running', label: 'matchs' }
+            };
+            
+            container.innerHTML = sorted.map((player, index) => {
+                const rankClass = index === 0 ? 'gold' : index === 1 ? 'silver' : index === 2 ? 'bronze' : '';
+                const percentage = (player[statKey] / maxValue) * 100;
+                
+                return `
+                    <div class="scorer-item">
+                        <div class="scorer-rank ${rankClass}">${index + 1}</div>
+                        <div class="scorer-info">
+                            <div class="scorer-name">${player.name} <span style="opacity: 0.6; font-weight: normal;">#${player.number}</span></div>
+                            <div class="scorer-position">${getPositionIcon(player.position)} ${player.position}</div>
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${percentage}%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="scorer-goals">
+                            <i class="fas fa-${statLabels[statKey].icon}"></i>
+                            ${player[statKey] || 0}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Hero Stats
+        function updateHeroStats() {
+            const totalGoals = players.reduce((sum, p) => sum + (p.goals || 0), 0);
+            const totalAssists = players.reduce((sum, p) => sum + (p.assists || 0), 0);
+            
+            document.getElementById('heroPlayers').textContent = players.length;
+            document.getElementById('heroMatches').textContent = matches.length;
+            document.getElementById('heroGoals').textContent = totalGoals;
+            document.getElementById('heroAssists').textContent = totalAssists;
+        }
+
+        // Initialisation
+        updateHeroStats();
+        renderDashboard();
+    </script>
+</body>
+</html>
