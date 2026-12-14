@@ -6,138 +6,239 @@
 <title>Wisdom Football 2027 — La Sagesse du Jeu</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-body{background:linear-gradient(160deg,#0a1f14 0%,#14432a 100%);min-height:100vh;color:#fff;padding:15px}
-.wrap{max-width:1100px;margin:0 auto}
-header{background:rgba(0,0,0,.35);border-radius:18px;padding:18px 20px;display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
-.logo{width:60px;height:60px;background:#f5c518;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;flex-shrink:0}
-.titles h1{font-size:1.7em;letter-spacing:1px}
-.titles p{color:#f5c518;font-size:.75em;letter-spacing:2px;font-weight:bold}
+body{background:#0f3d24;color:#fff;min-height:100vh;overflow-x:hidden;position:relative}
+.ball{position:fixed;font-size:60px;opacity:.08;pointer-events:none;z-index:0;animation:float 20s infinite linear}
+.ball:nth-child(1){top:10%;left:5%;animation-duration:25s}
+.ball:nth-child(2){top:40%;right:8%;animation-duration:30s;animation-delay:-5s}
+.ball:nth-child(3){bottom:20%;left:15%;animation-duration:22s;animation-delay:-10s}
+.ball:nth-child(4){top:70%;right:20%;animation-duration:28s;animation-delay:-15s}
+@keyframes float{0%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(30px,-40px) rotate(90deg)}50%{transform:translate(-20px,-80px) rotate(180deg)}75%{transform:translate(40px,-30px) rotate(270deg)}100%{transform:translate(0,0) rotate(360deg)}}
+.wrap{max-width:1100px;margin:0 auto;padding:15px;position:relative;z-index:1}
+header{background:linear-gradient(135deg,#0a2818,#0f3d24);border-bottom:3px solid #f5c518;padding:18px 22px;display:flex;align-items:center;gap:15px;flex-wrap:wrap;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.logo{width:60px;height:60px;background:radial-gradient(circle,#f5c518 0%,#d4a017 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;box-shadow:0 0 20px rgba(245,197,24,.4)}
+.titles h1{font-size:1.8em;letter-spacing:2px;font-weight:900}
+.titles p{color:#f5c518;font-size:.72em;letter-spacing:3px;font-weight:bold}
 .spacer{flex:1}
-.btn{border:none;border-radius:25px;padding:11px 22px;font-weight:bold;cursor:pointer;font-size:.95em}
-.btn-gold{background:#f5c518;color:#0a1f14}
+.btn{border:none;border-radius:25px;padding:12px 24px;font-weight:bold;cursor:pointer;font-size:.95em;transition:transform .2s}
+.btn:hover{transform:scale(1.05)}
+.btn-gold{background:#f5c518;color:#0a2818}
 .btn-green{background:#27ae60;color:#fff}
 .btn-red{background:#e74c3c;color:#fff}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:25px}
-.stat{background:rgba(255,255,255,.08);border-radius:14px;padding:16px;text-align:center}
-.stat b{display:block;font-size:1.8em;color:#f5c518}
-.stat span{font-size:.8em;opacity:.8}
-h2.sec{color:#f5c518;margin-bottom:15px;font-size:1.3em}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.card{background:linear-gradient(160deg,#1a5c38,#0f3d24);border-radius:18px;overflow:hidden;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.card .num{position:absolute;top:8px;right:14px;font-size:2.4em;font-weight:900;color:rgba(245,197,24,.25)}
-.card .top{padding:20px 18px 12px;text-align:center}
-.avatar{width:74px;height:74px;background:#f5c518;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:38px;color:#0a1f14}
-.card .name{font-size:1.25em;font-weight:bold}
-.badge{display:inline-block;margin-top:8px;background:rgba(245,197,24,.18);border:1px solid #f5c518;color:#f5c518;padding:4px 14px;border-radius:20px;font-size:.75em;font-weight:bold;letter-spacing:1px}
-.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px 14px;border-top:1px dashed rgba(255,255,255,.15)}
+.btn-outline{background:transparent;color:#fff;border:2px solid #fff}
+.hero{background:linear-gradient(135deg,rgba(15,61,36,.95),rgba(10,40,24,.95));border-radius:20px;padding:35px 25px;margin:25px 0;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'⚽';position:absolute;top:-20px;right:-20px;font-size:120px;opacity:.06;animation:spin 15s linear infinite}
+.hero::after{content:'⚽';position:absolute;bottom:-30px;left:-20px;font-size:100px;opacity:.06;animation:spin 20s linear infinite reverse}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.hero h2{font-size:1.6em;color:#f5c518;margin-bottom:12px;line-height:1.3}
+.hero p{opacity:.9;font-size:1em;line-height:1.6;max-width:600px;margin:0 auto 20px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:15px}
+.hero-btns .btn{padding:14px 28px;font-size:1em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:15px;margin:25px 0}
+.stat{background:linear-gradient(135deg,rgba(245,197,24,.1),rgba(255,255,255,.05));border:1px solid rgba(245,197,24,.2);border-radius:16px;padding:20px;text-align:center;position:relative;overflow:hidden}
+.stat::before{content:'⚽';position:absolute;top:5px;right:8px;font-size:30px;opacity:.1}
+.stat b{display:block;font-size:2.2em;color:#f5c518;font-weight:900}
+.stat span{font-size:.78em;opacity:.85;letter-spacing:1px}
+.section{margin:35px 0}
+.sec-head{text-align:center;margin-bottom:25px}
+.sec-head .icon{width:70px;height:70px;background:linear-gradient(135deg,#1a5c38,#0f3d24);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 12px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.sec-head h2{font-size:1.8em;color:#0f3d24;font-weight:900}
+.sec-head p{opacity:.7;margin-top:6px;font-size:.95em}
+.light-sec{background:#f5f9f6;border-radius:20px;padding:30px 20px;margin:25px 0}
+.light-sec .sec-head h2{color:#0f3d24}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{background:linear-gradient(160deg,#1a5c38,#0f3d24);border-radius:18px;overflow:hidden;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .3s}
+.card:hover{transform:translateY(-5px)}
+.card .num{position:absolute;top:10px;right:16px;font-size:2.6em;font-weight:900;color:rgba(245,197,24,.2)}
+.card .top{padding:22px 18px 14px;text-align:center}
+.avatar{width:80px;height:80px;background:linear-gradient(135deg,#f5c518,#d4a017);border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:40px;color:#0a2818;box-shadow:0 4px 15px rgba(245,197,24,.3)}
+.card .name{font-size:1.3em;font-weight:900;color:#fff}
+.badge{display:inline-block;margin-top:8px;background:rgba(245,197,24,.18);border:1px solid #f5c518;color:#f5c518;padding:5px 16px;border-radius:20px;font-size:.72em;font-weight:bold;letter-spacing:1px}
+.level{display:inline-block;margin-left:6px;background:rgba(39,174,96,.2);border:1px solid #27ae60;color:#27ae60;padding:5px 12px;border-radius:20px;font-size:.72em;font-weight:bold}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 16px;border-top:1px dashed rgba(255,255,255,.15)}
 .meta div{text-align:center}
-.meta small{font-size:.65em;opacity:.7;display:block}
-.meta b{color:#f5c518;font-size:1.1em}
-.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px}
-.pstat{background:rgba(255,255,255,.07);border-radius:10px;padding:10px;text-align:center}
-.pstat b{display:block;font-size:1.4em;color:#f5c518}
-.pstat small{font-size:.65em;opacity:.8}
-.actions{display:flex;gap:8px;padding:0 14px 14px}
-.actions .btn{flex:1;padding:9px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99;justify-content:center;align-items:center;padding:15px}
+.meta small{font-size:.65em;opacity:.7;display:block;letter-spacing:1px}
+.meta b{color:#f5c518;font-size:1.15em;font-weight:900}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px}
+.pstat{background:rgba(255,255,255,.07);border-radius:12px;padding:12px;text-align:center}
+.pstat b{display:block;font-size:1.5em;color:#f5c518;font-weight:900}
+.pstat small{font-size:.65em;opacity:.8;letter-spacing:1px}
+.actions{display:flex;gap:10px;padding:0 16px 16px}
+.actions .btn{flex:1;padding:10px;font-size:.85em}
+.mcard{background:linear-gradient(160deg,#1a5c38,#0f3d24);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.4);display:flex;align-items:center;gap:16px;flex-wrap:wrap;transition:transform .3s}
+.mcard:hover{transform:translateY(-3px)}
+.mres{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.2em;flex-shrink:0;color:#fff}
+.V{background:#27ae60}.N{background:#7f8c8d}.D{background:#e74c3c}
+.minfo{flex:1;min-width:140px}
+.minfo .adv{font-weight:900;font-size:1.1em}
+.minfo .date{font-size:.78em;opacity:.7;margin-top:3px}
+.mscore{font-size:1.8em;font-weight:900;color:#f5c518}
+.mcomp{font-size:.7em;opacity:.6;margin-top:2px}
+.mact{display:flex;gap:8px}
+.mact .btn{padding:8px 14px;font-size:.8em}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:99;justify-content:center;align-items:center;padding:15px}
 .modal.open{display:flex}
-.box{background:#0f3d24;border-radius:16px;padding:24px;width:100%;max-width:420px;position:relative}
-.box h3{color:#f5c518;margin-bottom:16px}
-.close{position:absolute;top:10px;right:16px;font-size:1.5em;cursor:pointer;color:#f5c518}
-label{display:block;font-size:.8em;margin:10px 0 4px;color:#f5c518}
-input,select{width:100%;padding:11px;border:none;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:1em}
+.box{background:linear-gradient(135deg,#1a5c38,#0f3d24);border-radius:20px;padding:28px;width:100%;max-width:440px;position:relative;max-height:90vh;overflow-y:auto;border:2px solid rgba(245,197,24,.3)}
+.box h3{color:#f5c518;margin-bottom:18px;font-size:1.3em;text-align:center}
+.close{position:absolute;top:12px;right:18px;font-size:1.6em;cursor:pointer;color:#f5c518}
+label{display:block;font-size:.82em;margin:12px 0 5px;color:#f5c518;font-weight:bold;letter-spacing:1px}
+input,select{width:100%;padding:12px;border:none;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-size:1em}
 input::placeholder{color:rgba(255,255,255,.5)}
-.empty{text-align:center;padding:40px;opacity:.7}
+.empty{text-align:center;padding:50px 20px;opacity:.7}
+.empty .big{font-size:60px;margin-bottom:15px;opacity:.3}
+.addrow{margin-bottom:20px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.addrow .btn{padding:12px 22px}
 </style>
 </head>
 <body>
+<div class="ball">⚽</div><div class="ball">⚽</div><div class="ball">⚽</div><div class="ball">⚽</div>
+
 <div class="wrap">
   <header>
-    <div class="logo">🦁</div>
+    <div class="logo">🦉</div>
     <div class="titles"><h1>WISDOM FOOTBALL</h1><p>EST. 2027 • LA SAGESSE DU JEU</p></div>
     <div class="spacer"></div>
     <button class="btn btn-gold" id="adminBtn" onclick="toggleAdmin()">🔐 Admin</button>
   </header>
 
-  <div class="stats">
-    <div class="stat"><b id="sPlayers">0</b><span>Joueurs</span></div>
-    <div class="stat"><b id="sGoals">0</b><span>Buts</span></div>
-    <div class="stat"><b id="sAssists">0</b><span>Passes D.</span></div>
-    <div class="stat"><b id="sYellow">0</b><span>Cartons J.</span></div>
+  <div class="hero">
+    <h2>⚽ Là où la sagesse rencontre la passion</h2>
+    <p>Suivez nos joueurs, nos performances et l'histoire de nos matchs. Bienvenue dans l'univers Wisdom Football 2027.</p>
+    <div class="hero-btns">
+      <button class="btn btn-gold" onclick="scrollTo('secP')">👥 Découvrir l'effectif</button>
+      <button class="btn btn-outline" onclick="scrollTo('secM')">📅 Voir les matchs</button>
+    </div>
   </div>
 
-  <h2 class="sec">⚽ Notre Effectif</h2>
-  <div class="grid" id="grid"><div class="empty">Chargement…</div></div>
+  <div class="stats">
+    <div class="stat"><b id="sPlayers">0</b><span>JOUEURS</span></div>
+    <div class="stat"><b id="sMatches">0</b><span>MATCHS</span></div>
+    <div class="stat"><b id="sGoals">0</b><span>BUTS</span></div>
+    <div class="stat"><b id="sAssists">0</b><span>PASSES D.</span></div>
+  </div>
+
+  <div class="light-sec" id="secP">
+    <div class="sec-head">
+      <div class="icon">👥</div>
+      <h2>Notre Effectif</h2>
+      <p>Découvrez les guerriers de Wisdom Football 2027</p>
+    </div>
+    <div class="addrow" id="addP" style="display:none">
+      <button class="btn btn-gold" onclick="openForm('P')">➕ Ajouter un joueur</button>
+    </div>
+    <div class="grid" id="gridP"><div class="empty"><div class="big">👥</div><h3>Aucun joueur enregistré</h3><p>Revenez bientôt pour découvrir notre effectif.</p></div></div>
+  </div>
+
+  <div class="light-sec" id="secM">
+    <div class="sec-head">
+      <div class="icon">📅</div>
+      <h2>Nos Rencontres</h2>
+      <p>Le calendrier complet de la saison</p>
+    </div>
+    <div class="addrow" id="addM" style="display:none">
+      <button class="btn btn-gold" onclick="openForm('M')">➕ Ajouter une rencontre</button>
+    </div>
+    <div class="grid" id="gridM"><div class="empty"><div class="big">📅</div><h3>Aucune rencontre programmée</h3><p>Restez à l'écoute pour les prochaines rencontres.</p></div></div>
+  </div>
 </div>
 
-<!-- Login -->
 <div class="modal" id="loginModal"><div class="box">
   <span class="close" onclick="closeM('loginModal')">&times;</span>
   <h3>🔐 Espace Admin</h3>
   <label>Mot de passe</label>
   <input type="password" id="pwd" placeholder="wisdom2027">
-  <button class="btn btn-gold" style="margin-top:14px;width:100%" onclick="doLogin()">Se connecter</button>
+  <button class="btn btn-gold" style="margin-top:18px;width:100%" onclick="doLogin()">Se connecter</button>
 </div></div>
 
-<!-- Ajout / édition -->
 <div class="modal" id="formModal"><div class="box">
   <span class="close" onclick="closeM('formModal')">&times;</span>
-  <h3 id="formTitle">➕ Ajouter un joueur</h3>
+  <h3 id="formTitle">➕ Ajouter</h3>
   <input type="hidden" id="editId">
-  <label>Nom</label><input id="fName">
-  <label>Numéro</label><input id="fNum" type="number">
-  <label>Poste</label>
-  <select id="fPos"><option>Gardien</option><option>Défenseur</option><option>Milieu</option><option>Attaquant</option></select>
-  <label>Âge</label><input id="fAge" type="number">
-  <label>Buts</label><input id="fGoals" type="number" value="0">
-  <label>Passes D.</label><input id="fAssists" type="number" value="0">
-  <label>Cartons J.</label><input id="fYellow" type="number" value="0">
-  <button class="btn btn-green" style="margin-top:14px;width:100%" onclick="savePlayer()">💾 Enregistrer</button>
+  <div id="fPlayer">
+    <label>Nom complet</label><input id="fName" placeholder="Ex: Lëø Kïñg">
+    <label>Numéro</label><input id="fNum" type="number" placeholder="Ex: 11">
+    <label>Poste</label>
+    <select id="fPos"><option>Gardien</option><option>Défenseur</option><option>Milieu</option><option>Attaquant</option></select>
+    <label>Niveau</label>
+    <select id="fLevel"><option>Débutant</option><option>Amateur</option><option>Semi-pro</option><option>Professionnel</option></select>
+    <label>Âge</label><input id="fAge" type="number" placeholder="Ex: 21">
+    <label>Buts</label><input id="fGoals" type="number" value="0">
+    <label>Passes décisives</label><input id="fAssists" type="number" value="0">
+    <label>Cartons jaunes</label><input id="fYellow" type="number" value="0">
+  </div>
+  <div id="fMatch" style="display:none">
+    <label>Adversaire</label><input id="mAdv" placeholder="Ex: FC Lion">
+    <label>Date</label><input id="mDate" type="date">
+    <label>Buts pour nous</label><input id="mFor" type="number" value="0">
+    <label>Buts contre nous</label><input id="mAg" type="number" value="0">
+    <label>Compétition</label><input id="mComp" placeholder="Ex: Championnat, Coupe...">
+  </div>
+  <button class="btn btn-green" style="margin-top:18px;width:100%" onclick="saveItem()">💾 Enregistrer</button>
 </div></div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import {getFirestore,collection,addDoc,getDocs,updateDoc,deleteDoc,doc,onSnapshot} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import {getFirestore,collection,addDoc,updateDoc,deleteDoc,doc,onSnapshot} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const cfg={apiKey:"AIzaSyBjI3AtAlA_eG8zA54hNIh29E6XY1XSKvM",authDomain:"wisdom-e92f5.firebaseapp.com",projectId:"wisdom-e92f5",storageBucket:"wisdom-e92f5.firebasestorage.app",messagingSenderId:"945748158401",appId:"1:945748158401:web:033b1e1a260c4cbe78f140"};
 const db=getFirestore(initializeApp(cfg));
-const col=collection(db,"players");
-let admin=false;
+const colP=collection(db,"players");
+const colM=collection(db,"matches");
+let admin=false, players=[], matches=[];
 
 const $=id=>document.getElementById(id);
 window.closeM=id=>$(id).classList.remove("open");
+window.scrollTo=id=>document.getElementById(id).scrollIntoView({behavior:'smooth'});
 
-window.toggleAdmin=()=>{ if(admin){admin=false;$("adminBtn").textContent="🔐 Admin";render();} else {$("loginModal").classList.add("open");} };
-window.doLogin=()=>{ if($("pwd").value==="wisdom2027"){admin=true;$("adminBtn").innerHTML="🔓 Déconnexion";closeM("loginModal");render();} else alert("Mot de passe incorrect"); };
+window.toggleAdmin=()=>{ if(admin){admin=false;$("adminBtn").textContent="🔐 Admin";$("addP").style.display="none";$("addM").style.display="none";renderP();renderM();} else {$("loginModal").classList.add("open");} };
+window.doLogin=()=>{ if($("pwd").value==="wisdom2027"){admin=true;$("adminBtn").innerHTML="🔓 Déconnexion";closeM("loginModal");$("addP").style.display="flex";$("addM").style.display="flex";renderP();renderM();} else alert("Mot de passe incorrect"); };
 
-window.openForm=(p)=>{ $("formTitle").textContent=p?"✏️ Modifier":"➕ Ajouter"; $("editId").value=p?p.id:""; $("fName").value=p?p.name:""; $("fNum").value=p?p.num:""; $("fPos").value=p?p.pos:"Attaquant"; $("fAge").value=p?p.age:""; $("fGoals").value=p?p.goals:0; $("fAssists").value=p?p.assists:0; $("fYellow").value=p?p.yellow:0; $("formModal").classList.add("open"); };
+window.openForm=(type,p,m)=>{ $("editId").value=""; $("fPlayer").style.display="none"; $("fMatch").style.display="none";
+  if(type==="P"){ $("formTitle").textContent=p?"✏️ Modifier le joueur":"➕ Ajouter un joueur"; $("fPlayer").style.display="block"; if(p){$("editId").value=p.id;$("fName").value=p.name;$("fNum").value=p.num;$("fPos").value=p.pos;$("fLevel").value=p.level||"Amateur";$("fAge").value=p.age;$("fGoals").value=p.goals;$("fAssists").value=p.assists;$("fYellow").value=p.yellow;} else {$("fName").value="";$("fNum").value="";$("fAge").value="";$("fGoals").value=0;$("fAssists").value=0;$("fYellow").value=0;} }
+  else { $("formTitle").textContent=m?"✏️ Modifier la rencontre":"➕ Ajouter une rencontre"; $("fMatch").style.display="block"; if(m){$("editId").value=m.id;$("mAdv").value=m.adv;$("mDate").value=m.date;$("mFor").value=m.for;$("mAg").value=m.ag;$("mComp").value=m.comp;} else {$("mAdv").value="";$("mDate").value="";$("mFor").value=0;$("mAg").value=0;$("mComp").value="";} }
+  $("formModal").classList.add("open"); };
 
-window.savePlayer=async()=>{
-  const d={name:$("fName").value,num:+$("fNum").value||0,pos:$("fPos").value,age:+$("fAge").value||0,goals:+$("fGoals").value||0,assists:+$("fAssists").value||0,yellow:+$("fYellow").value||0};
-  if(!d.name){alert("Le nom est requis");return;}
-  try{ const id=$("editId").value; if(id) await updateDoc(doc(db,"players",id),d); else await addDoc(col,d); closeM("formModal"); }catch(e){alert("Erreur: "+e.message);}
+window.saveItem=async()=>{
+  try{ const id=$("editId").value;
+    if($("fPlayer").style.display!=="none"){ const d={name:$("fName").value,num:+$("fNum").value||0,pos:$("fPos").value,level:$("fLevel").value,age:+$("fAge").value||0,goals:+$("fGoals").value||0,assists:+$("fAssists").value||0,yellow:+$("fYellow").value||0}; if(!d.name){alert("Nom requis");return;} if(id) await updateDoc(doc(db,"players",id),d); else await addDoc(colP,d); }
+    else { const d={adv:$("mAdv").value,date:$("mDate").value,for:+$("mFor").value||0,ag:+$("mAg").value||0,comp:$("mComp").value||""}; if(!d.adv){alert("Adversaire requis");return;} if(id) await updateDoc(doc(db,"matches",id),d); else await addDoc(colM,d); }
+    closeM("formModal");
+  }catch(e){alert("Erreur: "+e.message);}
 };
 
-window.del=async id=>{ if(confirm("Supprimer ce joueur ?")) try{await deleteDoc(doc(db,"players",id));}catch(e){alert(e.message);} };
+window.delP=async id=>{ if(confirm("Supprimer ce joueur ?")) try{await deleteDoc(doc(db,"players",id));}catch(e){alert(e.message);} };
+window.delM=async id=>{ if(confirm("Supprimer cette rencontre ?")) try{await deleteDoc(doc(db,"matches",id));}catch(e){alert(e.message);} };
 
-function render(list){
-  $("sPlayers").textContent=list.length;
-  $("sGoals").textContent=list.reduce((a,p)=>a+(p.goals||0),0);
-  $("sAssists").textContent=list.reduce((a,p)=>a+(p.assists||0),0);
-  $("sYellow").textContent=list.reduce((a,p)=>a+(p.yellow||0),0);
-  const g=$("grid");
-  if(!list.length){g.innerHTML='<div class="empty">Aucun joueur. Appuie sur Admin pour ajouter ! 🦁</div>';return;}
-  g.innerHTML=list.map(p=>`
-   <div class="card">
-     <div class="num">#${p.num}</div>
-     <div class="top"><div class="avatar">👤</div><div class="name">${p.name}</div><div class="badge">⚡ ${p.pos}</div></div>
-     <div class="meta"><div><small>ÂGE</small><b>${p.age}</b></div><div><small>NUMÉRO</small><b>#${p.num}</b></div><div><small>MATCHS</small><b>0</b></div></div>
+function res(m){ return m.for>m.ag?"V":m.for<m.ag?"D":"N"; }
+
+function renderP(){
+  $("sPlayers").textContent=players.length;
+  $("sGoals").textContent=players.reduce((a,p)=>a+(p.goals||0),0);
+  $("sAssists").textContent=players.reduce((a,p)=>a+(p.assists||0),0);
+  const g=$("gridP");
+  if(!players.length){g.innerHTML='<div class="empty"><div class="big">👥</div><h3>Aucun joueur enregistré</h3><p>Revenez bientôt pour découvrir notre effectif.</p></div>';return;}
+  g.innerHTML=players.map(p=>`
+   <div class="card"><div class="num">#${p.num}</div>
+     <div class="top"><div class="avatar">👤</div><div class="name">${p.name}</div><div><span class="badge">⚡ ${p.pos}</span><span class="level">📊 ${p.level||"Amateur"}</span></div></div>
+     <div class="meta"><div><small>ÂGE</small><b>${p.age}</b></div><div><small>NUM</small><b>#${p.num}</b></div><div><small>CART.</small><b>${p.yellow}</b></div></div>
      <div class="pstats"><div class="pstat"><b>${p.goals}</b><small>⚽ BUTS</small></div><div class="pstat"><b>${p.assists}</b><small>🤝 PASSES</small></div><div class="pstat"><b>${p.yellow}</b><small>🟨 JAUNES</small></div></div>
-     ${admin?`<div class="actions"><button class="btn btn-green" onclick='openForm(${JSON.stringify({...p,id:p.id})})'>✏️ Modifier</button><button class="btn btn-red" onclick="del('${p.id}')">🗑️</button></div>`:""}
+     ${admin?`<div class="actions"><button class="btn btn-green" onclick='openForm("P",${JSON.stringify(p)})'>✏️ Modifier</button><button class="btn btn-red" onclick="delP('${p.id}')">🗑️</button></div>`:""}
    </div>`).join("");
 }
 
-onSnapshot(col,s=>render(s.docs.map(d=>({id:d.id,...d.data()}))));
+function renderM(){
+  $("sMatches").textContent=matches.length;
+  const g=$("gridM");
+  if(!matches.length){g.innerHTML='<div class="empty"><div class="big">📅</div><h3>Aucune rencontre programmée</h3><p>Restez à l\'écoute pour les prochaines rencontres.</p></div>';return;}
+  g.innerHTML=matches.map(m=>{const r=res(m);return `
+   <div class="mcard"><div class="mres ${r}">${r}</div>
+     <div class="minfo"><div class="adv">Wisdom FC 🆚 ${m.adv}</div><div class="date">📅 ${m.date||"—"} ${m.comp?"• "+m.comp:""}</div></div>
+     <div class="mscore">${m.for} - ${m.ag}</div>
+     ${admin?`<div class="mact"><button class="btn btn-green" onclick='openForm("M",null,${JSON.stringify(m)})'>✏️</button><button class="btn btn-red" onclick="delM('${m.id}')">🗑️</button></div>`:""}
+   </div>`;}).join("");
+}
+
+onSnapshot(colP,s=>{players=s.docs.map(d=>({id:d.id,...d.data()}));renderP();});
+onSnapshot(colM,s=>{matches=s.docs.map(d=>({id:d.id,...d.data()}));renderM();});
 </script>
 </body>
 </html>
