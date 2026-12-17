@@ -75,8 +75,9 @@ header{background:linear-gradient(135deg,#0a2818,#0f3d24);border-bottom:3px soli
 .pstat small{font-size:.65em;opacity:.8;letter-spacing:1px}
 .actions{display:flex;gap:10px;padding:0 16px 16px}
 .actions .btn{flex:1;padding:10px;font-size:.85em}
-.mcard{background:linear-gradient(160deg,#1a5c38,#0f3d24);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.4);display:flex;align-items:center;gap:16px;flex-wrap:wrap;transition:transform .3s}
+.mcard{background:linear-gradient(160deg,#1a5c38,#0f3d24);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:12px;transition:transform .3s}
 .mcard:hover{transform:translateY(-3px)}
+.mhead{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .mres{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.2em;flex-shrink:0;color:#fff}
 .V{background:#27ae60}.N{background:#7f8c8d}.D{background:#e74c3c}
 .minfo{flex:1;min-width:140px}
@@ -85,6 +86,7 @@ header{background:linear-gradient(135deg,#0a2818,#0f3d24);border-bottom:3px soli
 .mscore{font-size:1.8em;font-weight:900;color:#f5c518}
 .mact{display:flex;gap:8px;flex-wrap:wrap}
 .mact .btn{padding:8px 14px;font-size:.8em}
+.motm-badge{background:linear-gradient(135deg,#f5c518,#d4a017);color:#0a2818;padding:8px 14px;border-radius:12px;font-weight:900;font-size:.9em;display:flex;align-items:center;gap:8px;margin-top:5px}
 .news-card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 4px 12px rgba(0,0,0,.08);border-left:4px solid #f5c518}
 .news-card h4{color:#0f3d24;font-size:1.1em;margin-bottom:6px}
 .news-card .date{font-size:.75em;opacity:.6;margin-bottom:8px}
@@ -117,22 +119,28 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
 .player-detail .detail-stats div{background:rgba(255,255,255,.08);border-radius:10px;padding:12px;text-align:center}
 .player-detail .detail-stats b{display:block;font-size:1.6em;color:#f5c518;font-weight:900}
 .player-detail .detail-stats small{font-size:.7em;opacity:.8;letter-spacing:1px}
-/* COMPOSITION OFFICIELLE */
 .compo-section{background:linear-gradient(135deg,#0a2818,#0f3d24);border:2px solid #f5c518;border-radius:20px;padding:25px;margin:25px 0;text-align:center}
 .compo-section h3{color:#f5c518;font-size:1.5em;margin-bottom:20px}
 .compo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:15px;justify-items:center}
 .compo-player{text-align:center}
 .compo-player .mini-avatar{width:60px;height:60px;background:linear-gradient(135deg,#f5c518,#d4a017);border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#0a2818;overflow:hidden;border:2px solid #f5c518}
 .compo-player .mini-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.compo-player .mini-num{font-size:.7em;opacity:.8}
 .compo-player .mini-name{font-size:.8em;font-weight:bold;margin-top:3px}
 .compo-label{font-size:.9em;color:#f5c518;margin:20px 0 10px;font-weight:bold;letter-spacing:2px}
-.compo-sub{opacity:.7;font-size:.85em}
-/* CHECKBOXES COMPORTEMENT */
 .chk-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}
 .chk-row input[type=checkbox]{width:20px;height:20px;accent-color:#f5c518}
 .chk-row label{margin:0;cursor:pointer}
 .chk-row .chk-num{color:#f5c518;font-weight:bold;min-width:30px}
+/* POLL STYLES */
+.poll-box{background:linear-gradient(135deg,#1a5c38,#0f3d24);border:2px solid #f5c518;border-radius:20px;padding:25px;margin:25px 0;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.poll-box h3{color:#f5c518;font-size:1.4em;margin-bottom:20px;text-align:center}
+.poll-opt{background:rgba(255,255,255,.08);border:2px solid transparent;border-radius:12px;padding:14px;margin-bottom:12px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.poll-opt:hover{background:rgba(255,255,255,.15)}
+.poll-opt.voted{cursor:default}
+.poll-opt .opt-text{font-weight:bold;font-size:1.05em;position:relative;z-index:2}
+.poll-opt .opt-bar{position:absolute;top:0;left:0;height:100%;background:rgba(245,197,24,.2);z-index:1;transition:width .5s}
+.poll-opt .opt-pct{position:absolute;top:50%;right:15px;transform:translateY(-50%);font-weight:900;color:#f5c518;z-index:2}
+.poll-total{text-align:center;opacity:.7;font-size:.85em;margin-top:10px}
 </style>
 </head>
 <body>
@@ -153,6 +161,13 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
       <button class="btn btn-gold" onclick="scrollTo('secP')">👥 Découvrir l'effectif</button>
       <button class="btn btn-outline" onclick="scrollTo('secM')">📅 Voir les matchs</button>
     </div>
+  </div>
+
+  <!-- SONDAGE -->
+  <div class="poll-box" id="pollBox" style="display:none">
+    <h3>🗳️ <span id="pollQuestion"></span></h3>
+    <div id="pollOptions"></div>
+    <div class="poll-total" id="pollTotal"></div>
   </div>
 
   <!-- COMPTE À REBOURS -->
@@ -231,8 +246,7 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
   </div>
 </div>
 
-<!-- BOUTON WHATSAPP -->
-<a class="share-wa" href="https://wa.me/?text=Viens%20d%C3%A9couvrir%20Wisdom%20Football%202027%20%F0%9F%A6%81%E2%9A%BD%20https%3A%2F%2Fleoking671.github.io%2Fwisdom-clubfootball-2027%2F" target="_blank" title="Partager sur WhatsApp">📲</a>
+<a class="share-wa" href="https://wa.me/?text=Viens%20d%C3%A9couvrir%20Wisdom%20Football%202027%20%F0%9F%A6%81%E2%9A%BD%20https%3A%2F%2Fleoking671.github.io%2Fwisdom-clubfootball-2027%2F" target="_blank">📲</a>
 
 <!-- LOGIN -->
 <div class="modal" id="loginModal"><div class="box">
@@ -267,10 +281,18 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
     <label>Buts pour nous</label><input id="mFor" type="number" value="0">
     <label>Buts contre nous</label><input id="mAg" type="number" value="0">
     <label>Compétition</label><input id="mComp" placeholder="Ex: Championnat">
+    <label>🌟 Joueur du Match (optionnel)</label>
+    <select id="mMotm"><option value="">-- Aucun --</option></select>
   </div>
   <div id="fNews" style="display:none">
     <label>Titre</label><input id="nTitle" placeholder="Ex: Victoire historique !">
     <label>Contenu</label><textarea id="nContent" placeholder="Détails de l'actualité..."></textarea>
+  </div>
+  <div id="fPoll" style="display:none">
+    <label>Question du sondage</label><input id="pQuestion" placeholder="Ex: Qui marquera en premier ?">
+    <label>Option 1</label><input id="pOpt1" placeholder="Ex: Lëø Kïñg">
+    <label>Option 2</label><input id="pOpt2" placeholder="Ex: Le capitaine">
+    <label>Option 3 (optionnel)</label><input id="pOpt3" placeholder="Ex: Personne (0-0)">
   </div>
   <button class="btn btn-green" style="margin-top:18px;width:100%" onclick="saveItem()">💾 Enregistrer</button>
 </div></div>
@@ -295,7 +317,7 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import {getFirestore,collection,addDoc,updateDoc,deleteDoc,doc,onSnapshot} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import {getFirestore,collection,addDoc,updateDoc,deleteDoc,doc,onSnapshot,increment} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const cfg={apiKey:"AIzaSyBjI3AtAlA_eG8zA54hNIh29E6XY1XSKvM",authDomain:"wisdom-e92f5.firebaseapp.com",projectId:"wisdom-e92f5",storageBucket:"wisdom-e92f5.firebasestorage.app",messagingSenderId:"945748158401",appId:"1:945748158401:web:033b1e1a260c4cbe78f140"};
 const db=getFirestore(initializeApp(cfg));
@@ -303,7 +325,8 @@ const colP=collection(db,"players");
 const colM=collection(db,"matches");
 const colN=collection(db,"news");
 const colMsg=collection(db,"messages");
-let admin=false, players=[], matches=[], news=[], msgs=[];
+const colPoll=collection(db,"polls");
+let admin=false, players=[], matches=[], news=[], msgs=[], poll=null;
 
 const $=id=>document.getElementById(id);
 window.closeM=id=>$(id).classList.remove("open");
@@ -317,16 +340,25 @@ function avatarHTML(p,size){
 window.toggleAdmin=()=>{ if(admin){admin=false;$("adminBtn").textContent="🔐 Admin";$("addP").style.display="none";$("addM").style.display="none";$("addNews").style.display="none";renderP();renderM();renderNews();} else {$("loginModal").classList.add("open");} };
 window.doLogin=()=>{ if(btoa($("pwd").value)==="TGVvbjIwMjc="){admin=true;$("adminBtn").innerHTML="🔓 Déconnexion";closeM("loginModal");$("addP").style.display="flex";$("addM").style.display="flex";$("addNews").style.display="flex";renderP();renderM();renderNews();} else alert("Mot de passe incorrect"); };
 
-window.openForm=(type,p,m,n)=>{ $("editId").value=""; $("fPlayer").style.display="none"; $("fMatch").style.display="none"; $("fNews").style.display="none";
+window.openForm=(type,p,m,n)=>{ $("editId").value=""; $("fPlayer").style.display="none"; $("fMatch").style.display="none"; $("fNews").style.display="none"; $("fPoll").style.display="none";
   if(type==="P"){ $("formTitle").textContent=p?"✏️ Modifier le joueur":"➕ Ajouter un joueur"; $("fPlayer").style.display="block"; if(p){$("editId").value=p.id;$("fName").value=p.name;$("fNum").value=p.num;$("fPos").value=p.pos;$("fLevel").value=p.level||"Amateur";$("fAge").value=p.age;$("fPhoto").value=p.photo||"";$("fGoals").value=p.goals;$("fAssists").value=p.assists;$("fYellow").value=p.yellow;} else {$("fName").value="";$("fNum").value="";$("fAge").value="";$("fPhoto").value="";$("fGoals").value=0;$("fAssists").value=0;$("fYellow").value=0;} }
-  else if(type==="M"){ $("formTitle").textContent=m?"✏️ Modifier la rencontre":"➕ Ajouter une rencontre"; $("fMatch").style.display="block"; if(m){$("editId").value=m.id;$("mAdv").value=m.adv;$("mDate").value=m.date;$("mFor").value=m.for;$("mAg").value=m.ag;$("mComp").value=m.comp;} else {$("mAdv").value="";$("mDate").value="";$("mFor").value=0;$("mAg").value=0;$("mComp").value="";} }
+  else if(type==="M"){ $("formTitle").textContent=m?"✏️ Modifier la rencontre":"➕ Ajouter une rencontre"; $("fMatch").style.display="block"; 
+    // Populate MOTM select
+    let opts='<option value="">-- Aucun --</option>';
+    players.forEach(pl=>{opts+=`<option value="${pl.id}">${pl.name} (#${pl.num})</option>`;});
+    $("mMotm").innerHTML=opts;
+    if(m){$("editId").value=m.id;$("mAdv").value=m.adv;$("mDate").value=m.date;$("mFor").value=m.for;$("mAg").value=m.ag;$("mComp").value=m.comp;$("mMotm").value=m.motm||"";} 
+    else {$("mAdv").value="";$("mDate").value="";$("mFor").value=0;$("mAg").value=0;$("mComp").value="";$("mMotm").value="";} 
+  }
+  else if(type==="X"){ $("formTitle").textContent="🗳️ Nouveau sondage"; $("fPoll").style.display="block"; $("pQuestion").value="";$("pOpt1").value="";$("pOpt2").value="";$("pOpt3").value=""; }
   else { $("formTitle").textContent=n?"✏️ Modifier l'actualité":"➕ Nouvelle actualité"; $("fNews").style.display="block"; if(n){$("editId").value=n.id;$("nTitle").value=n.title;$("nContent").value=n.content;} else {$("nTitle").value="";$("nContent").value="";} }
   $("formModal").classList.add("open"); };
 
 window.saveItem=async()=>{
   try{ const id=$("editId").value;
     if($("fPlayer").style.display!=="none"){ const d={name:$("fName").value,num:+$("fNum").value||0,pos:$("fPos").value,level:$("fLevel").value,age:+$("fAge").value||0,photo:$("fPhoto").value.trim(),goals:+$("fGoals").value||0,assists:+$("fAssists").value||0,yellow:+$("fYellow").value||0}; if(!d.name){alert("Nom requis");return;} if(id) await updateDoc(doc(db,"players",id),d); else await addDoc(colP,d); }
-    else if($("fMatch").style.display!=="none"){ const d={adv:$("mAdv").value,date:$("mDate").value,for:+$("mFor").value||0,ag:+$("mAg").value||0,comp:$("mComp").value||"",compo:null}; if(!d.adv){alert("Adversaire requis");return;} if(id) await updateDoc(doc(db,"matches",id),d); else await addDoc(colM,d); }
+    else if($("fMatch").style.display!=="none"){ const d={adv:$("mAdv").value,date:$("mDate").value,for:+$("mFor").value||0,ag:+$("mAg").value||0,comp:$("mComp").value||"",motm:$("mMotm").value||null,compo:null}; if(!d.adv){alert("Adversaire requis");return;} if(id) await updateDoc(doc(db,"matches",id),d); else await addDoc(colM,d); }
+    else if($("fPoll").style.display!=="none"){ const q=$("pQuestion").value.trim(), o1=$("pOpt1").value.trim(), o2=$("pOpt2").value.trim(); if(!q||!o1||!o2){alert("Question et 2 options requis");return;} const opts=[o1,o2]; if($("pOpt3").value.trim()) opts.push($("pOpt3").value.trim()); await addDoc(colPoll,{question:q,options:opts,votes:new Array(opts.length).fill(0),active:true,date:new Date().toISOString()}); }
     else { const d={title:$("nTitle").value,content:$("nContent").value,date:new Date().toISOString()}; if(!d.title){alert("Titre requis");return;} if(id) await updateDoc(doc(db,"news",id),d); else await addDoc(colN,d); }
     closeM("formModal");
   }catch(e){alert("Erreur: "+e.message);}
@@ -336,8 +368,8 @@ window.delP=async id=>{ if(confirm("Supprimer ce joueur ?")) try{await deleteDoc
 window.delM=async id=>{ if(confirm("Supprimer cette rencontre ?")) try{await deleteDoc(doc(db,"matches",id));}catch(e){alert(e.message);} };
 window.delN=async id=>{ if(confirm("Supprimer cette actualité ?")) try{await deleteDoc(doc(db,"news",id));}catch(e){alert(e.message);} };
 window.delMsg=async id=>{ if(confirm("Supprimer ce message ?")) try{await deleteDoc(doc(db,"messages",id));}catch(e){alert(e.message);} };
+window.delPoll=async id=>{ if(confirm("Supprimer ce sondage ?")) try{await deleteDoc(doc(db,"polls",id));}catch(e){alert(e.message);} };
 
-// COMPORTEMENT
 window.openCompo=(matchId)=>{
   $("compoMatchId").value=matchId;
   const m=matches.find(x=>x.id===matchId);
@@ -363,10 +395,7 @@ window.saveCompo=async()=>{
   const subs=[...document.querySelectorAll('.sub-chk:checked')].map(c=>c.dataset.id);
   if(starters.length!==11){alert(`Il faut exactement 11 titulaires (vous en avez ${starters.length})`);return;}
   if(subs.length<5){alert(`Il faut au moins 5 remplaçants (vous en avez ${subs.length})`);return;}
-  try{
-    await updateDoc(doc(db,"matches",matchId),{compo:{starters,subs}});
-    closeM("compoModal");
-  }catch(e){alert("Erreur: "+e.message);}
+  try{ await updateDoc(doc(db,"matches",matchId),{compo:{starters,subs}}); closeM("compoModal"); }catch(e){alert("Erreur: "+e.message);}
 };
 
 window.showPlayer=(p)=>{
@@ -381,6 +410,19 @@ window.sendMsg=async()=>{
   const name=$("msgName").value.trim(), text=$("msgText").value.trim();
   if(!name||!text){alert("Nom et message requis");return;}
   try{ await addDoc(colMsg,{name,text,date:new Date().toISOString()}); $("msgName").value="";$("msgText").value=""; }catch(e){alert("Erreur: "+e.message);}
+};
+
+window.votePoll=async(pollId, optIdx)=>{
+  if(localStorage.getItem('voted_'+pollId)){alert("Tu as déjà voté !");return;}
+  try{
+    const pollRef=doc(db,"polls",pollId);
+    const p=poll;
+    const newVotes=[...p.votes];
+    newVotes[optIdx]=(newVotes[optIdx]||0)+1;
+    await updateDoc(pollRef,{votes:newVotes});
+    localStorage.setItem('voted_'+pollId,'true');
+    renderPoll();
+  }catch(e){alert("Erreur: "+e.message);}
 };
 
 function res(m){ return m.for>m.ag?"V":m.for<m.ag?"D":"N"; }
@@ -412,11 +454,16 @@ function renderM(){
   if(!matches.length){g.innerHTML='<div class="empty"><div class="big">📅</div><h3>Aucune rencontre programmée</h3></div>';return;}
   g.innerHTML=matches.map(m=>{
     const r=res(m);
+    let motmHTML='';
+    if(m.motm){
+      const motmPlayer=players.find(p=>p.id===m.motm);
+      if(motmPlayer) motmHTML=`<div class="motm-badge">🌟 Joueur du Match : ${motmPlayer.name} (#${motmPlayer.num})</div>`;
+    }
     let compoHTML='';
     if(m.compo && m.compo.starters && m.compo.starters.length){
       const stPlayers=m.compo.starters.map(id=>players.find(p=>p.id===id)).filter(Boolean);
       const sbPlayers=m.compo.subs.map(id=>players.find(p=>p.id===id)).filter(Boolean);
-      compoHTML=`<div class="compo-section" style="margin-top:15px">
+      compoHTML=`<div class="compo-section" style="margin-top:10px">
         <h3>📋 Composition Officielle</h3>
         <div class="compo-grid">${stPlayers.map(p=>`<div class="compo-player">${avatarHTML(p,'mini')}<div class="mini-name">#${p.num} ${p.name}</div></div>`).join('')}</div>
         <div class="compo-label">REMPLAÇANTS</div>
@@ -424,14 +471,15 @@ function renderM(){
       </div>`;
     }
     return `
-   <div class="mcard" style="flex-direction:column;align-items:stretch">
-     <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+   <div class="mcard">
+     <div class="mhead">
        <div class="mres ${r}">${r}</div>
        <div class="minfo"><div class="adv">Wisdom FC 🆚 ${m.adv}</div><div class="date">📅 ${fmtDate(m.date)} ${m.comp?"• "+m.comp:""}</div></div>
        <div class="mscore">${m.for} - ${m.ag}</div>
      </div>
+     ${motmHTML}
      ${compoHTML}
-     ${admin?`<div class="mact" style="margin-top:12px"><button class="btn btn-gold" onclick="openCompo('${m.id}')">📋 Définir la compo</button><button class="btn btn-green" onclick='openForm("M",null,${JSON.stringify(m)})'>✏️</button><button class="btn btn-red" onclick="delM('${m.id}')">🗑️</button></div>`:""}
+     ${admin?`<div class="mact"><button class="btn btn-gold" onclick="openCompo('${m.id}')">📋 Compo</button><button class="btn btn-green" onclick='openForm("M",null,${JSON.stringify(m)})'>✏️</button><button class="btn btn-red" onclick="delM('${m.id}')">🗑️</button></div>`:""}
    </div>`;}).join("");
   const now=new Date();
   const future=matches.filter(m=>m.date&&new Date(m.date)>now).sort((a,b)=>new Date(a.date)-new Date(b.date))[0];
@@ -459,6 +507,30 @@ function renderMsg(){
    </div>`).join("");
 }
 
+function renderPoll(){
+  const activePoll=poll; // take the first active one
+  if(!activePoll){$("pollBox").style.display="none";return;}
+  $("pollBox").style.display="block";
+  $("pollQuestion").textContent=activePoll.question;
+  const total=activePoll.votes.reduce((a,b)=>a+b,0);
+  const hasVoted=localStorage.getItem('voted_'+activePoll.id);
+  let html='';
+  activePoll.options.forEach((opt,i)=>{
+    const votes=activePoll.votes[i]||0;
+    const pct=total>0?Math.round((votes/total)*100):0;
+    if(hasVoted){
+      html+=`<div class="poll-opt voted"><div class="opt-bar" style="width:${pct}%"></div><span class="opt-text">${opt}</span><span class="opt-pct">${pct}%</span></div>`;
+    } else {
+      html+=`<div class="poll-opt" onclick="votePoll('${activePoll.id}',${i})"><span class="opt-text">${opt}</span></div>`;
+    }
+  });
+  $("pollOptions").innerHTML=html;
+  $("pollTotal").textContent=`${total} votes au total`;
+  if(admin){
+    $("pollTotal").innerHTML+=` <button class="btn btn-red" style="padding:4px 10px;font-size:.7em;margin-left:10px" onclick="delPoll('${activePoll.id}')">🗑️ Supprimer sondage</button>`;
+  }
+}
+
 function updateCountdown(target){
   const update=()=>{
     const now=new Date(), diff=target-now;
@@ -473,6 +545,11 @@ onSnapshot(colP,s=>{players=s.docs.map(d=>({id:d.id,...d.data()}));renderP();});
 onSnapshot(colM,s=>{matches=s.docs.map(d=>({id:d.id,...d.data()}));renderM();});
 onSnapshot(colN,s=>{news=s.docs.map(d=>({id:d.id,...d.data()}));renderNews();});
 onSnapshot(colMsg,s=>{msgs=s.docs.map(d=>({id:d.id,...d.data()}));renderMsg();});
+onSnapshot(colPoll,s=>{
+  const active=s.docs.map(d=>({id:d.id,...d.data()})).find(p=>p.active!==false);
+  poll=active||null;
+  renderPoll();
+});
 </script>
 </body>
 </html>
