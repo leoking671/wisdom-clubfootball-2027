@@ -131,7 +131,6 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
 .chk-row input[type=checkbox]{width:20px;height:20px;accent-color:#f5c518}
 .chk-row label{margin:0;cursor:pointer}
 .chk-row .chk-num{color:#f5c518;font-weight:bold;min-width:30px}
-/* POLL STYLES */
 .poll-box{background:linear-gradient(135deg,#1a5c38,#0f3d24);border:2px solid #f5c518;border-radius:20px;padding:25px;margin:25px 0;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .poll-box h3{color:#f5c518;font-size:1.4em;margin-bottom:20px;text-align:center}
 .poll-opt{background:rgba(255,255,255,.08);border:2px solid transparent;border-radius:12px;padding:14px;margin-bottom:12px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
@@ -141,6 +140,22 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
 .poll-opt .opt-bar{position:absolute;top:0;left:0;height:100%;background:rgba(245,197,24,.2);z-index:1;transition:width .5s}
 .poll-opt .opt-pct{position:absolute;top:50%;right:15px;transform:translateY(-50%);font-weight:900;color:#f5c518;z-index:2}
 .poll-total{text-align:center;opacity:.7;font-size:.85em;margin-top:10px}
+
+/* TERRAIN DE FOOT */
+.pitch{background:linear-gradient(180deg,#1a5c38 0%,#14502e 50%,#1a5c38 100%);border:3px solid #fff;border-radius:12px;position:relative;width:100%;max-width:500px;margin:20px auto;height:600px;box-shadow:0 10px 30px rgba(0,0,0,.5);overflow:hidden}
+.pitch::before{content:'';position:absolute;top:50%;left:0;right:0;height:2px;background:#fff;transform:translateY(-50%)}
+.pitch::after{content:'';position:absolute;top:50%;left:50%;width:100px;height:100px;border:2px solid #fff;border-radius:50%;transform:translate(-50%,-50%)}
+.pitch-center{position:absolute;top:50%;left:50%;width:8px;height:8px;background:#fff;border-radius:50%;transform:translate(-50%,-50%)}
+.pitch-box-top{position:absolute;top:0;left:50%;transform:translateX(-50%);width:60%;height:80px;border:2px solid #fff;border-top:none}
+.pitch-box-bottom{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:60%;height:80px;border:2px solid #fff;border-bottom:none}
+.pitch-goal-top{position:absolute;top:0;left:50%;transform:translateX(-50%);width:30%;height:30px;border:2px solid #fff;border-top:none}
+.pitch-goal-bottom{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:30%;height:30px;border:2px solid #fff;border-bottom:none}
+.player-on-pitch{position:absolute;transform:translate(-50%,-50%);text-align:center;z-index:10;cursor:pointer}
+.jersey{width:50px;height:50px;background:linear-gradient(135deg,#f5c518,#d4a017);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.3em;color:#0a2818;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.4);position:relative}
+.jersey.captain{border-color:#e74c3c;box-shadow:0 0 15px rgba(231,76,60,.6)}
+.captain-badge{position:absolute;top:-8px;right:-8px;background:#e74c3c;color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:900;border:2px solid #fff}
+.player-on-pitch .pname{background:rgba(0,0,0,.7);color:#fff;padding:3px 8px;border-radius:8px;font-size:.75em;font-weight:bold;margin-top:4px;white-space:nowrap}
+.player-on-pitch .ppos{font-size:.65em;opacity:.7;margin-top:2px}
 </style>
 </head>
 <body>
@@ -163,21 +178,18 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
     </div>
   </div>
 
-  <!-- SONDAGE -->
   <div class="poll-box" id="pollBox" style="display:none">
     <h3>🗳️ <span id="pollQuestion"></span></h3>
     <div id="pollOptions"></div>
     <div class="poll-total" id="pollTotal"></div>
   </div>
 
-  <!-- COMPTE À REBOURS -->
   <div class="countdown" id="countdownBox" style="display:none">
     <div class="lbl">⏳ PROCHAIN MATCH</div>
     <div class="timer" id="countdownTimer"></div>
     <div class="adv" id="countdownAdv"></div>
   </div>
 
-  <!-- TOP BUTEUR -->
   <div class="top-scorer" id="topScorerBox" style="display:none">
     <div class="crown">👑</div>
     <div class="name" id="topScorerName"></div>
@@ -191,7 +203,6 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
     <div class="stat"><b id="sAssists">0</b><span>PASSES D.</span></div>
   </div>
 
-  <!-- ACTUALITÉS -->
   <div class="light-sec" id="secNews">
     <div class="sec-head">
       <div class="icon">📰</div>
@@ -199,13 +210,11 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
       <p>Les dernières nouvelles de Wisdom Football</p>
     </div>
     <div class="addrow" id="addNews" style="display:none">
-      <button class="btn btn-gold" onclick="openForm('N')">➕ Nouvelle actualité</button><button class="btn btn-gold" onclick="openForm('X')">🗳️ Nouveau sondage</button>
-
+      <button class="btn btn-gold" onclick="openForm('N')">➕ Nouvelle actualité</button>
     </div>
     <div class="grid" id="gridNews"><div class="empty"><div class="big">📰</div><h3>Pas encore d'actualités</h3></div></div>
   </div>
 
-  <!-- EFFECTIF -->
   <div class="light-sec" id="secP">
     <div class="sec-head">
       <div class="icon">👥</div>
@@ -218,7 +227,6 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
     <div class="grid" id="gridP"><div class="empty"><div class="big">👥</div><h3>Aucun joueur enregistré</h3></div></div>
   </div>
 
-  <!-- MATCHS -->
   <div class="light-sec" id="secM">
     <div class="sec-head">
       <div class="icon">📅</div>
@@ -227,11 +235,11 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
     </div>
     <div class="addrow" id="addM" style="display:none">
       <button class="btn btn-gold" onclick="openForm('M')">➕ Ajouter une rencontre</button>
+      <button class="btn btn-gold" onclick="openForm('X')">🗳️ Nouveau sondage</button>
     </div>
     <div class="grid" id="gridM"><div class="empty"><div class="big">📅</div><h3>Aucune rencontre programmée</h3></div></div>
   </div>
 
-  <!-- LIVRE D'OR -->
   <div class="light-sec" id="secMsg">
     <div class="sec-head">
       <div class="icon">💬</div>
@@ -249,7 +257,6 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
 
 <a class="share-wa" href="https://wa.me/?text=Viens%20d%C3%A9couvrir%20Wisdom%20Football%202027%20%F0%9F%A6%81%E2%9A%BD%20https%3A%2F%2Fleoking671.github.io%2Fwisdom-clubfootball-2027%2F" target="_blank">📲</a>
 
-<!-- LOGIN -->
 <div class="modal" id="loginModal"><div class="box">
   <span class="close" onclick="closeM('loginModal')">&times;</span>
   <h3>🔐 Espace Admin</h3>
@@ -258,7 +265,6 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
   <button class="btn btn-gold" style="margin-top:18px;width:100%" onclick="doLogin()">Se connecter</button>
 </div></div>
 
-<!-- FORMULAIRE ADMIN -->
 <div class="modal" id="formModal"><div class="box">
   <span class="close" onclick="closeM('formModal')">&times;</span>
   <h3 id="formTitle">➕ Ajouter</h3>
@@ -298,7 +304,6 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
   <button class="btn btn-green" style="margin-top:18px;width:100%" onclick="saveItem()">💾 Enregistrer</button>
 </div></div>
 
-<!-- MODAL COMPORTEMENT -->
 <div class="modal" id="compoModal"><div class="box" style="max-width:500px">
   <span class="close" onclick="closeM('compoModal')">&times;</span>
   <h3>📋 Composition Officielle</h3>
@@ -307,7 +312,6 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
   <button class="btn btn-green" style="margin-top:18px;width:100%" onclick="saveCompo()">✅ Valider la composition</button>
 </div></div>
 
-<!-- FICHE JOUEUR -->
 <div class="modal" id="playerModal"><div class="box player-detail">
   <span class="close" onclick="closeM('playerModal')">&times;</span>
   <div class="detail-avatar" id="pAvatar">👤</div>
@@ -318,7 +322,7 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import {getFirestore,collection,addDoc,updateDoc,deleteDoc,doc,onSnapshot,increment} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import {getFirestore,collection,addDoc,updateDoc,deleteDoc,doc,onSnapshot} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const cfg={apiKey:"AIzaSyBjI3AtAlA_eG8zA54hNIh29E6XY1XSKvM",authDomain:"wisdom-e92f5.firebaseapp.com",projectId:"wisdom-e92f5",storageBucket:"wisdom-e92f5.firebasestorage.app",messagingSenderId:"945748158401",appId:"1:945748158401:web:033b1e1a260c4cbe78f140"};
 const db=getFirestore(initializeApp(cfg));
@@ -344,7 +348,6 @@ window.doLogin=()=>{ if(btoa($("pwd").value)==="TGVvbjIwMjc="){admin=true;$("adm
 window.openForm=(type,p,m,n)=>{ $("editId").value=""; $("fPlayer").style.display="none"; $("fMatch").style.display="none"; $("fNews").style.display="none"; $("fPoll").style.display="none";
   if(type==="P"){ $("formTitle").textContent=p?"✏️ Modifier le joueur":"➕ Ajouter un joueur"; $("fPlayer").style.display="block"; if(p){$("editId").value=p.id;$("fName").value=p.name;$("fNum").value=p.num;$("fPos").value=p.pos;$("fLevel").value=p.level||"Amateur";$("fAge").value=p.age;$("fPhoto").value=p.photo||"";$("fGoals").value=p.goals;$("fAssists").value=p.assists;$("fYellow").value=p.yellow;} else {$("fName").value="";$("fNum").value="";$("fAge").value="";$("fPhoto").value="";$("fGoals").value=0;$("fAssists").value=0;$("fYellow").value=0;} }
   else if(type==="M"){ $("formTitle").textContent=m?"✏️ Modifier la rencontre":"➕ Ajouter une rencontre"; $("fMatch").style.display="block"; 
-    // Populate MOTM select
     let opts='<option value="">-- Aucun --</option>';
     players.forEach(pl=>{opts+=`<option value="${pl.id}">${pl.name} (#${pl.num})</option>`;});
     $("mMotm").innerHTML=opts;
@@ -376,10 +379,12 @@ window.openCompo=(matchId)=>{
   const m=matches.find(x=>x.id===matchId);
   const starters=m?.compo?.starters||[];
   const subs=m?.compo?.subs||[];
+  const captain=m?.compo?.captain||null;
   let html='<div class="compo-label">TITULAIRES (cochez 11)</div>';
   players.forEach(p=>{
     const checked=starters.includes(p.id)?'checked':'';
-    html+=`<div class="chk-row"><input type="checkbox" data-id="${p.id}" class="starter-chk" ${checked}><span class="chk-num">#${p.num}</span><label>${p.name} (${p.pos})</label></div>`;
+    const isCaptain=captain===p.id?'🅲️ ':'';
+    html+=`<div class="chk-row"><input type="checkbox" data-id="${p.id}" class="starter-chk" ${checked}><span class="chk-num">#${p.num}</span><label>${isCaptain}${p.name} (${p.pos})</label>${admin&&starters.includes(p.id)?`<button class="btn btn-gold" style="padding:4px 8px;font-size:.7em;margin-left:auto" onclick="setCaptain('${matchId}','${p.id}')">${captain===p.id?'★ Capitaine':'Capitaine'}</button>`:''}</div>`;
   });
   html+='<div class="compo-label">REMPLAÇANTS (cochez min. 5)</div>';
   players.forEach(p=>{
@@ -390,13 +395,28 @@ window.openCompo=(matchId)=>{
   $("compoModal").classList.add("open");
 };
 
+window.setCaptain=async(matchId,playerId)=>{
+  try{
+    const m=matches.find(x=>x.id===matchId);
+    const compo=m.compo||{starters:[],subs:[]};
+    compo.captain=playerId;
+    await updateDoc(doc(db,"matches",matchId),{compo});
+    openCompo(matchId);
+  }catch(e){alert("Erreur: "+e.message);}
+};
+
 window.saveCompo=async()=>{
   const matchId=$("compoMatchId").value;
   const starters=[...document.querySelectorAll('.starter-chk:checked')].map(c=>c.dataset.id);
   const subs=[...document.querySelectorAll('.sub-chk:checked')].map(c=>c.dataset.id);
   if(starters.length!==11){alert(`Il faut exactement 11 titulaires (vous en avez ${starters.length})`);return;}
   if(subs.length<5){alert(`Il faut au moins 5 remplaçants (vous en avez ${subs.length})`);return;}
-  try{ await updateDoc(doc(db,"matches",matchId),{compo:{starters,subs}}); closeM("compoModal"); }catch(e){alert("Erreur: "+e.message);}
+  try{ 
+    const m=matches.find(x=>x.id===matchId);
+    const captain=m?.compo?.captain||starters[0];
+    await updateDoc(doc(db,"matches",matchId),{compo:{starters,subs,captain}}); 
+    closeM("compoModal"); 
+  }catch(e){alert("Erreur: "+e.message);}
 };
 
 window.showPlayer=(p)=>{
@@ -449,6 +469,49 @@ function renderP(){
    </div>`).join("");
 }
 
+function renderPitch(starters, captainId){
+  if(!starters||starters.length!==11) return '';
+  const stPlayers=starters.map(id=>players.find(p=>p.id===id)).filter(Boolean);
+  if(stPlayers.length!==11) return '';
+  
+  // Formation 4-3-3 : positions en % (left, top)
+  // Gardien en bas (90%), Défenseurs (70%), Milieux (50%), Attaquants (25%)
+  const positions=[
+    {id:stPlayers[0].id,left:50,top:88}, // GK
+    {id:stPlayers[1].id,left:15,top:70}, // LB
+    {id:stPlayers[2].id,left:38,top:70}, // CB
+    {id:stPlayers[3].id,left:62,top:70}, // CB
+    {id:stPlayers[4].id,left:85,top:70}, // RB
+    {id:stPlayers[5].id,left:25,top:50}, // CM
+    {id:stPlayers[6].id,left:50,top:50}, // CM
+    {id:stPlayers[7].id,left:75,top:50}, // CM
+    {id:stPlayers[8].id,left:20,top:25}, // LW
+    {id:stPlayers[9].id,left:50,top:20}, // ST
+    {id:stPlayers[10].id,left:80,top:25} // RW
+  ];
+  
+  let html='<div class="pitch">';
+  html+='<div class="pitch-center"></div>';
+  html+='<div class="pitch-box-top"></div>';
+  html+='<div class="pitch-box-bottom"></div>';
+  html+='<div class="pitch-goal-top"></div>';
+  html+='<div class="pitch-goal-bottom"></div>';
+  
+  positions.forEach(pos=>{
+    const p=players.find(x=>x.id===pos.id);
+    if(!p) return;
+    const isCaptain=captainId===p.id;
+    html+=`<div class="player-on-pitch" style="left:${pos.left}%;top:${pos.top}%">
+      <div class="jersey ${isCaptain?'captain':''}">${p.num}${isCaptain?'<div class="captain-badge">C</div>':''}</div>
+      <div class="pname">${p.name}</div>
+      <div class="ppos">${p.pos}</div>
+    </div>`;
+  });
+  
+  html+='</div>';
+  return html;
+}
+
 function renderM(){
   $("sMatches").textContent=matches.length;
   const g=$("gridM");
@@ -460,15 +523,13 @@ function renderM(){
       const motmPlayer=players.find(p=>p.id===m.motm);
       if(motmPlayer) motmHTML=`<div class="motm-badge">🌟 Joueur du Match : ${motmPlayer.name} (#${motmPlayer.num})</div>`;
     }
-    let compoHTML='';
-    if(m.compo && m.compo.starters && m.compo.starters.length){
-      const stPlayers=m.compo.starters.map(id=>players.find(p=>p.id===id)).filter(Boolean);
-      const sbPlayers=m.compo.subs.map(id=>players.find(p=>p.id===id)).filter(Boolean);
-      compoHTML=`<div class="compo-section" style="margin-top:10px">
-        <h3>📋 Composition Officielle</h3>
-        <div class="compo-grid">${stPlayers.map(p=>`<div class="compo-player">${avatarHTML(p,'mini')}<div class="mini-name">#${p.num} ${p.name}</div></div>`).join('')}</div>
-        <div class="compo-label">REMPLAÇANTS</div>
-        <div class="compo-grid">${sbPlayers.map(p=>`<div class="compo-player">${avatarHTML(p,'mini')}<div class="mini-name">#${p.num} ${p.name}</div></div>`).join('')}</div>
+    let pitchHTML='';
+    if(m.compo && m.compo.starters && m.compo.starters.length===11){
+      pitchHTML=`<div class="compo-section" style="margin-top:10px">
+        <h3>🏟️ Composition Officielle</h3>
+        ${renderPitch(m.compo.starters, m.compo.captain)}
+        <div class="compo-label" style="margin-top:20px">REMPLAÇANTS</div>
+        <div class="compo-grid">${m.compo.subs.map(id=>{const p=players.find(x=>x.id===id);return p?`<div class="compo-player">${avatarHTML(p,'mini')}<div class="mini-name">#${p.num} ${p.name}</div></div>`:'';}).join('')}</div>
       </div>`;
     }
     return `
@@ -479,7 +540,7 @@ function renderM(){
        <div class="mscore">${m.for} - ${m.ag}</div>
      </div>
      ${motmHTML}
-     ${compoHTML}
+     ${pitchHTML}
      ${admin?`<div class="mact"><button class="btn btn-gold" onclick="openCompo('${m.id}')">📋 Compo</button><button class="btn btn-green" onclick='openForm("M",null,${JSON.stringify(m)})'>✏️</button><button class="btn btn-red" onclick="delM('${m.id}')">🗑️</button></div>`:""}
    </div>`;}).join("");
   const now=new Date();
@@ -509,7 +570,7 @@ function renderMsg(){
 }
 
 function renderPoll(){
-  const activePoll=poll; // take the first active one
+  const activePoll=poll;
   if(!activePoll){$("pollBox").style.display="none";return;}
   $("pollBox").style.display="block";
   $("pollQuestion").textContent=activePoll.question;
